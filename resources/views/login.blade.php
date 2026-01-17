@@ -1,8 +1,6 @@
 @extends('base')
 
 @section('style')
-
-@endsection
 <style>
    input.form-control{
         font-size: 1rem;
@@ -24,6 +22,7 @@
         font-size: 1rem;
      }
 </style>
+@endsection
 @section('content')
 <div class="container">
     <div class="row wrapper justify-content-center mt-5 align-items-center rounded p-4">
@@ -33,7 +32,7 @@
         <div class="col-12 col-md-8">
             <form action="{{ route('user.login.validate') }}" method="post">
                 @session('error_login')
-                    <div class="alert alert-danger">
+                    <div class="alert alert-danger text-capitalize text-center">
                         {{session('error_login')}}
                     </div>
                 @endsession
@@ -41,23 +40,23 @@
                 <h1 class="text-center text-capitalize">User login</h1>
                 <div class="form-group mb-3">
                     <label class="form-label text-capitalize" for="email">Enter your email</label>
-                    <input type="text" class="form-control" id="email" value="{{old('email')}}" name="email" placeholder="Email Account">
+                    <input required type="text" class="form-control" id="email" value="{{old('email')}}" name="email" placeholder="Email Account">
                     @error('email')
                         <small class="text-danger my-0.5"> {{ $message }} </small>
                     @enderror
                 </div>
                 <div class="form-group mb-3">
                     <label class="form-label text-capitalize" for="password">Enter your password</label>
-                    <input type="password" class="form-control" id="password" name="password" placeholder="password Account">
+                    <input required type="password" class="form-control" id="password" name="password" placeholder="password Account">
                     @error('password')
                         <small class="text-danger my-0.5"> {{ $message }} </small>
                     @enderror
                 </div>
-                <button type="submit" class="btn btn-primary w-100 mt-3 text-capitalize">
-                    login
+                <button type="submit" class="btn btn-primary w-100 my-4 text-capitalize">
+                    login with email and password
                 </button>
-                <a href="#" class="btn btn-danger w-100 mt-3 text-capitalize">
-                    login with google
+                <a href="{{route('user.auth.google')}}" class="btn btn-outline-primary w-100 text-capitalize">
+                    login with google <img width="30" src="{{asset('assets/png/google.png')}}" alt="google">
                 </a>
             </form>
         </div>

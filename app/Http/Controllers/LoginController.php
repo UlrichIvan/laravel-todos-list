@@ -6,6 +6,7 @@ use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\View\View;
+use Laravel\Socialite\Socialite;
 
 class LoginController extends Controller
 {
@@ -37,6 +38,24 @@ class LoginController extends Controller
             } else {
                 return back()->with("error_login", "Invalid credentials");
             }
+        }
+    }
+    public function google_auth()
+    {
+        return Socialite::driver('google')->redirect();
+    }
+    public function google_auth_callback()
+    {
+        try {
+            $user = Socialite::driver("google")->user();
+            $olduser = User::where("google_id", $user->id)->first();
+            if ($olduser) {
+                return redirect(route("user.todos"));
+            } else {
+                return redirect(route("user.login"))->with("error_login", "user google account not exists");
+            }
+        } catch (\Throwable $e) {
+            return  redirect(route("user.login"))->with("error_login", "an error occured, please try again");
         }
     }
 }
