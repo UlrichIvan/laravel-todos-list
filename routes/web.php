@@ -1,9 +1,30 @@
 <?php
 
 use App\Http\Controllers\LoginController;
+use App\Http\Controllers\signupController;
+use App\Http\Controllers\TodoController;
+use App\Http\Controllers\UserAccountController;
 use Illuminate\Support\Facades\Route;
 
+// user authentication with credentials
 Route::get('/', [LoginController::class, "index"])->name("user.login");
 Route::post('/', [LoginController::class, "login"])->name("user.login.validate");
+
+// user authentication and signup with google account
 Route::get('/user/auth/google', [LoginController::class, "google_auth"])->name("user.auth.google");
 Route::get('/auth/google', [LoginController::class, "google_auth_callback"])->name("user.auth.google.callback");
+
+// user signup credentials
+Route::get('/signup', [signupController::class, "index"])->name("user.signup");
+Route::post('/signup', [signupController::class, "handlerSignup"]);
+
+// user activation account
+Route::get('/user/activate/account', [UserAccountController::class, "index"])->name("user.activation.account");
+Route::post('/user/activate/account', [UserAccountController::class, "handlerActivationAccount"]);
+
+// user send new code
+Route::get('/user/send/code', [UserAccountController::class, "newCodeActivationAccount"])->name("user.new.code.activation.account");
+Route::post('/user/send/code', [UserAccountController::class, "handlerNewCodeActivationAccount"]);
+
+// user todos home page
+Route::get('/todos', [TodoController::class, "index"])->name("user.todos");
