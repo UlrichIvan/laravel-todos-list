@@ -21,6 +21,12 @@ class User extends Authenticatable
         'name',
         'email',
         'password',
+        "photo",
+        "google_id",
+        "email_verified",
+        "company",
+        "activated",
+        "code"
     ];
 
     /**
@@ -31,6 +37,8 @@ class User extends Authenticatable
     protected $hidden = [
         'password',
         'remember_token',
+        "google_id",
+        "code"
     ];
 
     /**
