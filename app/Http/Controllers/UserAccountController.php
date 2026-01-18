@@ -3,9 +3,12 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\ActivationPostRequest;
+use App\Mail\MailActivationAccount;
 use App\Models\User;
 use Carbon\Carbon;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Mail;
 
 class UserAccountController extends Controller
 {
@@ -21,25 +24,26 @@ class UserAccountController extends Controller
             $user = User::where("email", $validated['email'])->first();
             // user exists
             if ($user) {
-                $createdAt = Carbon::parse($user->created_at);
+                $updatedAt = Carbon::parse($user->updated_at);
                 $now = Carbon::now();
-                if ($user->email_verified && $user->activated) {
-                    return redirect(route("user.login"))->with("success", "account has already activated");
+                if ($user->email_verified && $user->actived) {
+                    return redirect(route("user.login"))->with("success", "account has already actived");
                 }
-                if (!Hash::check($validated['code'], $user->code)) {
+                if (!Hash::check($validated['code'], $user->code, [])) {
                     return back()->with("error_activation", "invalid code activation account");
                 }
-                if ($createdAt->diffInSeconds($now) > env("CODE_ACTIVATION_DELAY")) {
+                if ($updatedAt->diffInSeconds($now) > env("CODE_ACTIVATION_DELAY")) {
                     return back()->with("error_activation", "code activation expired");
                 }
                 $user->email_verified = true;
-                $user->activated = true;
+                $user->actived = true;
                 $user->save();
-                return redirect(route("user.login"))->with("success", "account activated successfully");
+                return redirect(route("user.login"))->with("success", "account actived successfully");
             } else {
                 return back()->with("error_activation", "unable to activate account");
             }
         } catch (\Throwable $e) {
+            dd($e);
             return back()->with("error_activation", "an error occured, please try again");
         }
     }
@@ -48,8 +52,35 @@ class UserAccountController extends Controller
     {
         return view("user.new-code-activation-account");
     }
-    public function handlerNewCodeActivationAccount()
+    public function handlerNewCodeActivationAccount(Request $request)
     {
-        dd(request());
+        try {
+            $validated = $request->validate([
+                "email" => "required|email",
+            ], [
+                "email.required" => "Email is required",
+                "email.email" => "invalid email",
+            ]);
+            $user = User::where("email", $validated['email'])->first();
+            if ($user) {
+                if ($user->email_verified && $user->actived) {
+                    return redirect(route("user.login"))->with("error_activation", "account already actived");
+                } else {
+                    $code = $this->getCode();
+                    Mail::to($user)->send(new MailActivationAccount($user, $code));
+                    $user->code = Hash::make($code);
+                    $user->save();
+                    return redirect(route("user.activation.account"))->with("success", "if your email account exists, you will receive a new code activation account");
+                }
+            } else {
+                return redirect(route("user.activation.account"))->with("success", "if your email account exists, you will receive a new code activation account");
+            }
+        } catch (\Throwable $e) {
+            return back()->with("error_activation", "an error occured, please try again");
+        }
+    }
+    private function getCode(): float
+    {
+        return random_int(100000, 999999);
     }
 }
