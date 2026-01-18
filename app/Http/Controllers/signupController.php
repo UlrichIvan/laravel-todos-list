@@ -21,7 +21,7 @@ class signupController extends Controller
         try {
             $validated = $request->validated();
             if (User::where("email", $validated['email'])->first() === null) {
-                $code = random_int(1000000, 9999999);
+                $code = random_int(100000, 999999);
                 $user = User::create(array_merge($validated, [
                     "password" => Hash::make($validated['password']),
                     "company" => "internal",
