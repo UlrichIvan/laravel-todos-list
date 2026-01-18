@@ -25,7 +25,7 @@
 @endsection
 @section('content')
 <div class="container">
-    <div class="row wrapper justify-content-center mt-5 align-items-center rounded p-4">
+    <div class="row wrapper mb-5 justify-content-center mt-5 align-items-center rounded p-4">
         <div class="col d-none d-md-block col-md-4" >
             <img src="{{ asset('assets/png/user_login.png') }}" alt="image" class="img-fluid">
         </div>
