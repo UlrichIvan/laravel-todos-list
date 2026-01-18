@@ -69,7 +69,7 @@ class LoginController extends Controller
                         "email" => $user->email,
                         "photo" => $user->avatar,
                         "email_verified" => $user->user["email_verified"],
-                        "activated" => $user->user["email_verified"],
+                        "actived" => $user->user["email_verified"],
                         "company" => "google",
                         "password" => Str::random(16),
                     ];
