@@ -25,7 +25,7 @@ class User extends Authenticatable
         "google_id",
         "email_verified",
         "company",
-        "activated",
+        "actived",
         "code"
     ];
 
