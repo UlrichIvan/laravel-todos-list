@@ -36,6 +36,16 @@
                         {{session('error_login')}}
                     </div>
                 @endsession
+                @session('info_login')
+                    <div class="alert alert-info text-capitalize text-center">
+                        {{session('info_login')}}
+                    </div>
+                @endsession
+                @session('success')
+                    <div class="alert alert-success text-capitalize text-center">
+                        {{session('success')}}
+                    </div>
+                @endsession
                 @csrf
                 <h1 class="text-center text-capitalize">User login</h1>
                 <div class="form-group mb-3">
@@ -55,10 +65,20 @@
                 <button type="submit" class="btn btn-primary w-100 my-4 text-capitalize">
                     login with email and password
                 </button>
-                <a href="{{route('user.auth.google')}}" class="btn btn-outline-primary w-100 text-capitalize">
+                <a href="{{route('user.auth.google',['intent'=>'login'])}}" class="btn btn-outline-primary w-100 text-capitalize">
                     login with google <img width="30" src="{{asset('assets/png/google.png')}}" alt="google">
                 </a>
             </form>
+           <p>
+             <a href="{{route('user.signup')}}" class="text-primary w-100 text-capitalize">
+                you don't have an account ? create one
+             </a>
+            </p>
+            <p>
+                <a href="{{route('user.activation.account')}}" class="text-primary w-100 text-capitalize">
+                account is not actived ? active your account
+                </a>
+            </p>
         </div>
     </div>
 </div>
