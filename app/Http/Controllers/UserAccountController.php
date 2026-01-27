@@ -4,6 +4,8 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\ActivationPostRequest;
 use App\Mail\MailActivationAccount;
+use App\Mail\MailResetPassword;
+use App\Models\PasswordForget;
 use App\Models\User;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
@@ -48,9 +50,53 @@ class UserAccountController extends Controller
         }
     }
 
+    public function newCodePasswordAccount()
+    {
+        return view("user.new-code-password-account");
+    }
+
     public function newCodeActivationAccount()
     {
         return view("user.new-code-activation-account");
+    }
+    public function handlerNewCodePasswordAccount(Request $request)
+    {
+        try {
+            $validated = $request->validate([
+                "email" => "required|email",
+            ], [
+                "email.required" => "Email is required",
+                "email.email" => "invalid email",
+            ]);
+            $user = User::where([
+                "email" => $validated['email'],
+                "email_verified" => true,
+                "actived" => true,
+                "company" => "internal"
+            ])->first();
+            if (!$user) {
+                return back()->with("error_activation", "unable to send reset password account");
+            }
+            $password = $user->password_forget;
+            if (!$password) {
+                $code = $this->getCode();
+                PasswordForget::create([
+                    "email" => $user->email,
+                    "code" => $code,
+                    "user_id" => $user->id,
+                ]);
+                Mail::to($user)->send(new MailResetPassword($user, $code));
+                return redirect(route("user.new.code.password.account"));
+            } else {
+                $code = $this->getCode();
+                $password->code = $code;
+                $password->save();
+                Mail::to($user)->send(new MailResetPassword($user, $code));
+                return redirect(route("user.new.code.password.account"));
+            }
+        } catch (\Throwable $e) {
+            return back()->with("error_activation", "an error occured, please try again");
+        }
     }
     public function handlerNewCodeActivationAccount(Request $request)
     {
