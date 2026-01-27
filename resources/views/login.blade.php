@@ -70,9 +70,16 @@
                 </a>
             </form>
            <p>
-             <a href="{{route('user.signup')}}" class="text-primary w-100 text-capitalize">
-                you don't have an account ? create one
-             </a>
+            <p>
+                <a href="{{route('user.new.code.password.account')}}" class="text-primary w-100 text-capitalize">
+                forget password ? reset it
+                </a>
+            </p>
+            <p>
+                <a href="{{route('user.signup')}}" class="text-primary w-100 text-capitalize">
+                    you don't have an account ? create one
+                </a>
+            </p>
             </p>
             <p>
                 <a href="{{route('user.activation.account')}}" class="text-primary w-100 text-capitalize">

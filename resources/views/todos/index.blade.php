@@ -4,6 +4,12 @@
 
 @section('content')
     <h1>todo content</h1>
+    <form action="{{ route('user.logout') }}" method="POST">
+        @csrf
+        <button type="submit" class="btn btn-outline-primary">
+            logout
+        </button>
+    </form>
 @endsection
 
 @section('sidebar')

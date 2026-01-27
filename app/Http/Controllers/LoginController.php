@@ -32,16 +32,21 @@ class LoginController extends Controller
     }
     public function login(Request $request)
     {
-        $request->validate($this->validations, $this->messages);
-        $user = User::where("email", $request->input('email'))->first();
-        if (!!$user) {
-            return back()->with("error_login", "Invalid credentials");
-        } else {
-            if ($user && Hash::check($request->input('password'), $user->password)) {
-                dd($user);
-            } else {
+        try {
+            $credentials = $request->validate($this->validations, $this->messages);
+            $user = User::where("email", $request->input('email'))->first();
+            if (!$user) {
                 return back()->with("error_login", "Invalid credentials");
+            } else {
+                if (Auth::attempt($credentials)) {
+                    $request->session()->regenerate();
+                    return redirect()->route("user.todos");
+                } else {
+                    return back()->with("error_login", "Invalid credentials");
+                }
             }
+        } catch (\Throwable $th) {
+            return back()->with("error_login", "error occured, please try again");
         }
     }
     public function google_auth()
