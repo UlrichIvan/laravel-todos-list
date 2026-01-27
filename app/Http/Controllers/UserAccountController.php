@@ -82,17 +82,17 @@ class UserAccountController extends Controller
                 $code = $this->getCode();
                 PasswordForget::create([
                     "email" => $user->email,
-                    "code" => $code,
+                    "code" => Hash::make($code),
                     "user_id" => $user->id,
                 ]);
                 Mail::to($user)->send(new MailResetPassword($user, $code));
-                return redirect(route("user.new.code.password.account"));
+                return redirect(route("user.reset.password.account"))->with("success", "use code received by email to reset your password");
             } else {
                 $code = $this->getCode();
-                $password->code = $code;
+                $password->code = Hash::make($code);
                 $password->save();
                 Mail::to($user)->send(new MailResetPassword($user, $code));
-                return redirect(route("user.new.code.password.account"));
+                return redirect(route("user.reset.password.account"))->with("success", "use code received by email to reset your password");
             }
         } catch (\Throwable $e) {
             return back()->with("error_activation", "an error occured, please try again");
