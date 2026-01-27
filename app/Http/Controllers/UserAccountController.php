@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\ActivationPostRequest;
+use App\Http\Requests\ResetPasswordPostRequest;
 use App\Mail\MailActivationAccount;
 use App\Mail\MailResetPassword;
 use App\Models\PasswordForget;
@@ -45,7 +46,6 @@ class UserAccountController extends Controller
                 return back()->with("error_activation", "unable to activate account");
             }
         } catch (\Throwable $e) {
-            dd($e);
             return back()->with("error_activation", "an error occured, please try again");
         }
     }
@@ -59,6 +59,7 @@ class UserAccountController extends Controller
     {
         return view("user.new-code-activation-account");
     }
+
     public function handlerNewCodePasswordAccount(Request $request)
     {
         try {
@@ -98,6 +99,7 @@ class UserAccountController extends Controller
             return back()->with("error_activation", "an error occured, please try again");
         }
     }
+
     public function handlerNewCodeActivationAccount(Request $request)
     {
         try {
@@ -125,6 +127,40 @@ class UserAccountController extends Controller
             return back()->with("error_activation", "an error occured, please try again");
         }
     }
+
+    public function resetPasswordAccount(Request $request)
+    {
+        return view("user.reset-password-account");
+    }
+
+    public function handlerResetPasswordAccount(ResetPasswordPostRequest $request)
+    {
+        try {
+            $validated = $request->validated();
+            $user = User::where("email", $validated['email'])->first();
+            // user exists
+            if ($user && $user->email_verified && $user->actived && $user->password_forget) {
+                $forgetpwd = $user->password_forget;
+                $updatedAt = Carbon::parse($forgetpwd->updated_at);
+                $now = Carbon::now();
+                if (!Hash::check($validated['code'], $forgetpwd->code, [])) {
+                    return back()->with("error", "invalid code activation account");
+                }
+                if ($updatedAt->diffInSeconds($now) > env("CODE_ACTIVATION_DELAY")) {
+                    return back()->with("error", "code activation expired");
+                }
+                $user->password = Hash::make($validated["password"]);
+                $user->save();
+                return redirect(route("user.login"))->with("success", "password reset successfully");
+            } else {
+                return back()->with("error", "unable to reset password account");
+            }
+        } catch (\Throwable $e) {
+            return back()->with("error", "an error occured, please try again");
+        }
+    }
+
+
     private function getCode(): float
     {
         return random_int(100000, 999999);

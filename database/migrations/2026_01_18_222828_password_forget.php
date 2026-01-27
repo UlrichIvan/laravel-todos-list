@@ -11,9 +11,10 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('PasswordForget', function (Blueprint $table) {
+        Schema::create('password_forgets', function (Blueprint $table) {
             $table->id();
             $table->string(column: "email")->unique();
+            $table->foreignId(column: "user_id")->unique()->constrained("users")->onDelete("cascade");
             $table->string(column: "code");
             $table->timestamps();
         });

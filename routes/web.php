@@ -22,9 +22,20 @@ Route::post('/signup', [signupController::class, "handlerSignup"]);
 Route::get('/user/activate/account', [UserAccountController::class, "index"])->name("user.activation.account");
 Route::post('/user/activate/account', [UserAccountController::class, "handlerActivationAccount"]);
 
-// user send new code
+// user send new code activation
 Route::get('/user/send/code', [UserAccountController::class, "newCodeActivationAccount"])->name("user.new.code.activation.account");
 Route::post('/user/send/code', [UserAccountController::class, "handlerNewCodeActivationAccount"]);
+
+// user send new code password
+Route::get('/user/send/password/code', [UserAccountController::class, "newCodePasswordAccount"])
+    ->name("user.new.code.password.account");
+Route::post('/user/send/password/code', [UserAccountController::class, "handlerNewCodePasswordAccount"]);
+
+// user reset password
+Route::get('/user/reset/password', [UserAccountController::class, "resetPasswordAccount"])
+    ->name("user.reset.password.account");
+Route::post('/user/reset/password', [UserAccountController::class, "handlerResetPasswordAccount"]);
+
 
 // user todos home page
 Route::get('/todos', [TodoController::class, "index"])->name("user.todos");
