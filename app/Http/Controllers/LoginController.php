@@ -54,7 +54,7 @@ class LoginController extends Controller
         Session::put("intent", request()->get("intent", "login"));
         return Socialite::driver('google')->redirect();
     }
-    public function google_auth_callback()
+    public function google_auth_callback(Request $request)
     {
         $intent = Session::pull("intent");
         try {
@@ -84,7 +84,8 @@ class LoginController extends Controller
             } else {
                 if ($olduser && $olduser->email_verified) {
                     Auth::login($olduser);
-                    return redirect(route("user.todos"));
+                    $request->session()->regenerate();
+                    return redirect()->route("user.todos");
                 } else {
                     return redirect(route("user.login"))->with("error_login", "user google account not exists");
                 }
