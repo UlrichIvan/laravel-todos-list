@@ -45,7 +45,9 @@
 
 
 @section('content')
-    <x-nav-bar/>
+    @auth
+        <x-nav-bar/>
+    @endauth
 @endsection
 
 @section('sidebar')
