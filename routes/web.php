@@ -4,6 +4,7 @@ use App\Http\Controllers\LoginController;
 use App\Http\Controllers\signupController;
 use App\Http\Controllers\TodoController;
 use App\Http\Controllers\UserAccountController;
+use App\Http\Controllers\UserProfileController;
 use Illuminate\Support\Facades\Route;
 
 
@@ -40,7 +41,9 @@ Route::middleware("guest")->group(function () {
 });
 
 // user todos home page
-Route::middleware("auth")->controller(TodoController::class)->group(function () {
-    Route::get('/todos', "index")->name("user.todos");
-    Route::post('/logout', "logout")->name("user.logout");
+Route::middleware("auth")->group(function () {
+    Route::get('/todos', [TodoController::class, "index"])->name("user.todos");
+    Route::post('/logout', [TodoController::class, "logout"])->name("user.logout");
+    Route::get('/todos/add', [TodoController::class, "AddTodo"])->name("user.add_todo");
+    Route::get('/user/profile/{id}', [UserProfileController::class, "updateProfile"])->name("user.profile");
 });
