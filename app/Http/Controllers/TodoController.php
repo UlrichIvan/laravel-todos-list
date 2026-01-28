@@ -16,7 +16,14 @@ class TodoController extends Controller
 
     public function index(): View
     {
-        return view("todos/index");
+        $user = Auth::user();
+        $todos = $user->todos->all();
+        return view("todos/index", compact('todos'));
+    }
+
+    public function AddTodo()
+    {
+        return view("todos.add-todo");
     }
 
     public function logout(Request $request)
