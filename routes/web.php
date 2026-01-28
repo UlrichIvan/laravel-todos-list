@@ -45,5 +45,6 @@ Route::middleware("auth")->group(function () {
     Route::get('/todos', [TodoController::class, "index"])->name("user.todos");
     Route::post('/logout', [TodoController::class, "logout"])->name("user.logout");
     Route::get('/todos/add', [TodoController::class, "AddTodo"])->name("user.add_todo");
+    Route::post('/todos/add', [TodoController::class, "CreateTodo"])->name("user.add_todo");
     Route::get('/user/profile/{id}', [UserProfileController::class, "updateProfile"])->name("user.profile");
 });

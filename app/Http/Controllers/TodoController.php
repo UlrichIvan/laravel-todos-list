@@ -29,7 +29,7 @@ class TodoController extends Controller
             $user = Auth::user();
             $validated = $request->validated();
             Todo::create(array_merge($validated, ["user_id" => $user->id]));
-            return back()->with("success", "Todo added successfully");
+            return back()->with("success", "Todo added successfully, add another todo");
         } catch (\Throwable $th) {
             return back()->with("error", "error occured, please try again");
         }
