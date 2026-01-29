@@ -9,7 +9,7 @@
                 </div>
                 <div class="col-12 col-md-7">
                     <form action="{{ route('user.add_todo') }}" method="POST" class="todo_form w-100 text-capitalize p-3">
-                        {{-- display messages --}}
+                        <h2 class="text-center text-capitalize text-black">Add todo</h2>
                         @session('success')
                             <div class="alert alert-success">
                                 {{session("success")}}
@@ -21,7 +21,6 @@
                                 {{session("error")}}
                             </div>
                         @endsession
-                        <h2 class="text-center text-capitalize text-black">Add todo</h2>
                         <div class="form-group mb-3">
                             <label for="title" class="text-black my-2">title</label>
                             <input required type="text" name="title" value="{{old('title')}}" id="title" class="form-control" placeholder="todo title" autofocus/>
