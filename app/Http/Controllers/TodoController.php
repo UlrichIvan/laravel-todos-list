@@ -38,14 +38,19 @@ class TodoController extends Controller
         // return view("todos.edit");
     }
 
-    public function delete()
+    public function delete(Todo $id)
     {
-        return view("todos.delete");
+        return view("todos.delete", ['todo' => $id]);
     }
 
-    public function deleteHandler()
+    public function deleteHandler(Todo $id)
     {
-        // return view("todos.edit");
+        try {
+            $id->delete();
+            return redirect()->route("user.todos");
+        } catch (\Throwable $e) {
+            return back()->with("error", "error occured, please try again");
+        }
     }
 
 
