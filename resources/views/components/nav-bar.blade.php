@@ -11,6 +11,7 @@
                 @if (!$user->photo)
                     class="btn border border-0 btn-danger fw-bolder rounded-circle user-name" 
                 @endif
+                title="{{strtoupper($user->name)}}" 
             >
 				@if ($user->photo)
 					<img 
@@ -24,7 +25,7 @@
 				   {{ucfirst($user->name[0])}}
 				@endif
 			</span>
-			@if ($canEditProfile())
+			{{-- @if ($canEditProfile())
             <a href="{{ route('user.profile', ['id'=>$user->id]) }}">
                 <img 
                     class="position-absolute settings-logo" 
@@ -34,7 +35,7 @@
                     alt="settings"
                 />
             </a>
-			@endif
+			@endif --}}
 			
 		</li>
 		<li class="nav-item logout mx-2" title="logout">
