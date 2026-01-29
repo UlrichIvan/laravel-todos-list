@@ -65,4 +65,13 @@ class User extends Authenticatable
     {
         return $this->hasMany(Todo::class);
     }
+
+    public function todosCompleted(): HasMany
+    {
+        return $this->hasMany(Todo::class)->where("done", true);
+    }
+    public function todosNotCompleted(): HasMany
+    {
+        return $this->hasMany(Todo::class)->where("done", false);
+    }
 }

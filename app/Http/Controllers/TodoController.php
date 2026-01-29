@@ -14,8 +14,13 @@ class TodoController extends Controller
     public function index(): View
     {
         $user = Auth::user();
-        $todos = $user->todos->all();
-        return view("todos/index", compact('todos'));
+        $completed = $user->todosCompleted->all();
+        $notcompleted = $user->todosNotCompleted->all();
+        $todos = compact('completed', 'notcompleted');
+        if (empty($completed) && empty($notcompleted)) {
+            return view("todos.index");
+        }
+        return view("todos.index", compact('todos'));
     }
 
     public function AddTodo()
