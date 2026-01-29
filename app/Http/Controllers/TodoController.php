@@ -23,6 +23,33 @@ class TodoController extends Controller
         return view("todos.index", compact('todos'));
     }
 
+    public function show()
+    {
+        return view("todos.show");
+    }
+
+    public function edit()
+    {
+        return view("todos.edit");
+    }
+
+    public function editHandler()
+    {
+        // return view("todos.edit");
+    }
+
+    public function delete()
+    {
+        return view("todos.delete");
+    }
+
+    public function deleteHandler()
+    {
+        // return view("todos.edit");
+    }
+
+
+
     public function AddTodo()
     {
         return view("todos.add-todo");
