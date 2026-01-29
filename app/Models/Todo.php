@@ -17,6 +17,12 @@ class Todo extends Model
     ];
     protected $hidden = ["user_id"];
 
+    protected $casts = [
+        "expired_at" => "datetime",
+        "deleted_at" => "datetime",
+        "updated_at" => "datetime",
+    ];
+
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);

@@ -44,7 +44,17 @@ Route::middleware("guest")->group(function () {
 Route::middleware("auth")->group(function () {
     Route::get('/todos', [TodoController::class, "index"])->name("user.todos");
     Route::post('/logout', [TodoController::class, "logout"])->name("user.logout");
+
     Route::get('/todos/add', [TodoController::class, "AddTodo"])->name("user.add_todo");
     Route::post('/todos/add', [TodoController::class, "CreateTodo"])->name("user.add_todo");
+
+    Route::get('/todos/show/{id}', [TodoController::class, "show"])->name("user.show_todo");
+
+    Route::get('/todos/edit/{id}', [TodoController::class, "edit"])->name("user.edit_todo");
+    Route::post('/todos/edit/{id}', [TodoController::class, "editHandler"]);
+
+    Route::get('/todos/delete/{id}', [TodoController::class, "delete"])->name("user.delete_todo");
+    Route::post('/todos/delete/{id}', [TodoController::class, "deleteHandler"]);
+
     Route::get('/user/profile/{id}', [UserProfileController::class, "updateProfile"])->name("user.profile");
 });

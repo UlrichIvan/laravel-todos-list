@@ -23,14 +23,14 @@ class TodoController extends Controller
         return view("todos.index", compact('todos'));
     }
 
-    public function show()
+    public function show(Todo $id)
     {
-        return view("todos.show");
+        return view("todos.show", ['todo' => $id]);
     }
 
-    public function edit()
+    public function edit(Todo $todo)
     {
-        return view("todos.edit");
+        return view("todos.edit", compact("todo"));
     }
 
     public function editHandler()
