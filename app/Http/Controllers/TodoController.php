@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\AddTodoRequest;
+use App\Http\Requests\EditTodoRequest;
 use App\Models\Todo;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -28,14 +29,20 @@ class TodoController extends Controller
         return view("todos.show", ['todo' => $id]);
     }
 
-    public function edit(Todo $todo)
+    public function edit(Todo $id)
     {
-        return view("todos.edit", compact("todo"));
+        return view("todos.edit", ['todo' => $id]);
     }
 
-    public function editHandler()
+    public function editHandler(EditTodoRequest $request, Todo $id)
     {
-        // return view("todos.edit");
+        try {
+            $validated = $request->validated();
+            $id->update($validated);
+            return redirect()->route("user.todos");
+        } catch (\Throwable $e) {
+            return back()->with("error", "error occured, please try again");
+        }
     }
 
     public function delete(Todo $id)

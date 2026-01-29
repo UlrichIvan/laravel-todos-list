@@ -21,6 +21,7 @@ class Todo extends Model
         "expired_at" => "datetime",
         "deleted_at" => "datetime",
         "updated_at" => "datetime",
+        "done" => "boolean"
     ];
 
     public function user(): BelongsTo
