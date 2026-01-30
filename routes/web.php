@@ -56,5 +56,6 @@ Route::middleware("auth")->group(function () {
     Route::get('/todos/delete/{id}', [TodoController::class, "delete"])->name("user.delete_todo");
     Route::post('/todos/delete/{id}', [TodoController::class, "deleteHandler"]);
 
-    Route::get('/user/profile/{id}', [UserProfileController::class, "updateProfile"])->name("user.profile");
+    Route::get('/user/profile', [UserProfileController::class, "updateProfile"])->name("user.profile");
+    Route::post('/user/profile', [UserProfileController::class, "saveAvatar"]);
 });
