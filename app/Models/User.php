@@ -74,4 +74,8 @@ class User extends Authenticatable
     {
         return $this->hasMany(Todo::class)->where("done", false);
     }
+    public function avatar(string $path = "")
+    {
+        return $path ? sprintf("/%s/%s", "storage", $path) : null;
+    }
 }
