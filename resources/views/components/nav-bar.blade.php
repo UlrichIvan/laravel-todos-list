@@ -15,7 +15,7 @@
             >
 				@if ($user->photo)
 					<img 
-                        src="{{$user->photo}}" 
+                        src="{{$user->avatar($user->photo)}}" 
                         width=40 
                         alt="user image" 
                         title="{{strtoupper($user->name)}}" 
