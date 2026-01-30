@@ -25,8 +25,8 @@
 				   {{ucfirst($user->name[0])}}
 				@endif
 			</span>
-			{{-- @if ($canEditProfile())
-            <a href="{{ route('user.profile', ['id'=>$user->id]) }}">
+			@if ($canEditProfile())
+            <a href="{{ route('user.profile') }}">
                 <img 
                     class="position-absolute settings-logo" 
                     title="settings" 
@@ -35,7 +35,7 @@
                     alt="settings"
                 />
             </a>
-			@endif --}}
+			@endif
 			
 		</li>
 		<li class="nav-item logout mx-2" title="logout">

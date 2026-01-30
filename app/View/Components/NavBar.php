@@ -22,7 +22,7 @@ class NavBar extends Component
 
     public function canEditProfile()
     {
-        return $this->user->company === self::COMPANIES[0];
+        return $this->user->company === self::COMPANIES[0] && request()->route()->getName() !== "user.profile";
     }
 
     /**
